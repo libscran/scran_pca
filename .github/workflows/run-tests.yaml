@@ -21,19 +21,36 @@ jobs:
           }
         - {
             name: "macOS Latest Clang", 
+            os: macos-latest
+          }
+        - {
+            name: "Ubuntu Latest GCC, coverage enabled", 
+            os: ubuntu-latest,
+            release: true
+          }
+        - {
+            name: "macOS Latest Clang", 
             os: macos-latest,
-            cov: false
+            release: true
           }
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Get latest CMake
       uses: lukka/get-cmake@latest
 
     - name: Configure the build with coverage
       if: ${{ matrix.config.cov }}
-      run: cmake -S . -B build -DCODE_COVERAGE=ON
+      run: cmake -S . -B build -DCODE_COVERAGE=ON -DCMAKE_BUILD_TYPE=Debug
+
+    - name: Configure Mac debug build 
+      if: ${{ !matrix.config.release && matrix.config.os == 'macos-latest' }}
+      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+
+    - name: Configure release build 
+      if: ${{ matrix.config.release }}
+      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
     - name: Configure the build
       if: ${{ ! matrix.config.cov }}
@@ -55,7 +72,7 @@ jobs:
 
     - name: Upload to Codecov
       if: ${{ matrix.config.cov }}
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@v7
       with:
         directory: build/tests/CMakeFiles/
       env:
