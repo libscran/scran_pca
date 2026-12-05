@@ -4,7 +4,5 @@ var searchData=
   ['with_20blocking_1',['With blocking',['../index.html#autotoc_md3',1,'']]],
   ['with_20tt_20fetchcontent_20tt_2',['CMake with &lt;tt&gt;FetchContent&lt;/tt&gt;',['../index.html#autotoc_md6',1,'']]],
   ['with_20tt_20find_5fpackage_20tt_3',['CMake with &lt;tt&gt;find_package()&lt;/tt&gt;',['../index.html#autotoc_md7',1,'']]],
-  ['workspace_4',['Workspace',['https://ltla.github.io/CppIrlba/classirlba_1_1Workspace.html',1,'irlba']]],
-  ['wrap_5fshared_5fptr_5',['wrap_shared_ptr',['https://tatami-inc.github.io/tatami/namespacetatami.html#a5a07f7937bfdbbe8e355cba20d7c0c3a',1,'tatami']]],
-  ['wrap_5fshared_5fptr_2ehpp_6',['wrap_shared_ptr.hpp',['https://tatami-inc.github.io/tatami/wrap__shared__ptr_8hpp.html',1,'']]]
+  ['workspace_4',['Workspace',['https://ltla.github.io/CppIrlba/classirlba_1_1Workspace.html',1,'irlba']]]
 ];

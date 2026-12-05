@@ -1,11 +1,7 @@
 var searchData=
 [
-  ['options_0',['Options',['https://ltla.github.io/CppIrlba/structirlba_1_1Options.html',1,'irlba::Options&lt; class EigenVector_ &gt;'],['https://tatami-inc.github.io/tatami/structtatami_1_1Options.html',1,'tatami::Options']]],
-  ['options_3c_20eigen_3a_3avectorxd_20_3e_1',['Options&lt; Eigen::VectorXd &gt;',['https://ltla.github.io/CppIrlba/structirlba_1_1Options.html',1,'irlba']]],
-  ['oracle_2',['Oracle',['https://tatami-inc.github.io/tatami/classtatami_1_1Oracle.html',1,'tatami']]],
-  ['oracle_3c_20index_5f_20_3e_3',['Oracle&lt; Index_ &gt;',['https://tatami-inc.github.io/tatami/classtatami_1_1Oracle.html',1,'tatami']]],
-  ['oraculardenseextractor_4',['OracularDenseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1OracularDenseExtractor.html',1,'tatami']]],
-  ['oraculardenseextractor_3c_20value_5f_2c_20index_5f_20_3e_5',['OracularDenseExtractor&lt; Value_, Index_ &gt;',['https://tatami-inc.github.io/tatami/classtatami_1_1OracularDenseExtractor.html',1,'tatami']]],
-  ['oracularsparseextractor_6',['OracularSparseExtractor',['https://tatami-inc.github.io/tatami/classtatami_1_1OracularSparseExtractor.html',1,'tatami']]],
-  ['oracularsparseextractor_3c_20value_5f_2c_20index_5f_20_3e_7',['OracularSparseExtractor&lt; Value_, Index_ &gt;',['https://tatami-inc.github.io/tatami/classtatami_1_1OracularSparseExtractor.html',1,'tatami']]]
+  ['parallelsparsematrix_0',['ParallelSparseMatrix',['https://ltla.github.io/CppIrlba/classirlba_1_1ParallelSparseMatrix.html',1,'irlba']]],
+  ['pcaresults_1',['PcaResults',['https://ltla.github.io/CppIrlba/structirlba_1_1PcaResults.html',1,'irlba']]],
+  ['pseudooraculardenseextractor_2',['PseudoOracularDenseExtractor',['https://tatami-inc.github.io/tatami/structtatami_1_1PseudoOracularDenseExtractor.html',1,'tatami']]],
+  ['pseudooracularsparseextractor_3',['PseudoOracularSparseExtractor',['https://tatami-inc.github.io/tatami/structtatami_1_1PseudoOracularSparseExtractor.html',1,'tatami']]]
 ];

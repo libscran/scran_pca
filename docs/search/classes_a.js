@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['parallelsparsematrix_0',['ParallelSparseMatrix',['https://ltla.github.io/CppIrlba/classirlba_1_1ParallelSparseMatrix.html',1,'irlba']]],
-  ['pcaresults_1',['PcaResults',['https://ltla.github.io/CppIrlba/structirlba_1_1PcaResults.html',1,'irlba']]],
-  ['pseudooraculardenseextractor_2',['PseudoOracularDenseExtractor',['https://tatami-inc.github.io/tatami/structtatami_1_1PseudoOracularDenseExtractor.html',1,'tatami']]],
-  ['pseudooracularsparseextractor_3',['PseudoOracularSparseExtractor',['https://tatami-inc.github.io/tatami/structtatami_1_1PseudoOracularSparseExtractor.html',1,'tatami']]]
+  ['realizeworkspace_0',['RealizeWorkspace',['https://ltla.github.io/CppIrlba/classirlba_1_1RealizeWorkspace.html',1,'irlba']]],
+  ['results_1',['Results',['https://ltla.github.io/CppIrlba/structirlba_1_1Results.html',1,'irlba']]],
+  ['retrievecompressedsparsecontentsoptions_2',['RetrieveCompressedSparseContentsOptions',['https://tatami-inc.github.io/tatami/structtatami_1_1RetrieveCompressedSparseContentsOptions.html',1,'tatami']]],
+  ['retrievefragmentedsparsecontentsoptions_3',['RetrieveFragmentedSparseContentsOptions',['https://tatami-inc.github.io/tatami/structtatami_1_1RetrieveFragmentedSparseContentsOptions.html',1,'tatami']]]
 ];

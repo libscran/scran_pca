@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['options_2ehpp_0',['Options.hpp',['https://tatami-inc.github.io/tatami/Options_8hpp.html',1,'(Global Namespace)'],['https://ltla.github.io/CppIrlba/Options_8hpp.html',1,'(Global Namespace)']]],
-  ['oracle_2ehpp_1',['Oracle.hpp',['https://tatami-inc.github.io/tatami/Oracle_8hpp.html',1,'']]]
+  ['parallel_2ehpp_0',['parallel.hpp',['https://ltla.github.io/CppIrlba/parallel_8hpp.html',1,'']]],
+  ['parallelize_2ehpp_1',['parallelize.hpp',['https://tatami-inc.github.io/tatami/parallelize_8hpp.html',1,'']]],
+  ['pca_2ehpp_2',['pca.hpp',['https://ltla.github.io/CppIrlba/pca_8hpp.html',1,'']]],
+  ['pseudooracularextractor_2ehpp_3',['PseudoOracularExtractor.hpp',['https://tatami-inc.github.io/tatami/PseudoOracularExtractor_8hpp.html',1,'']]]
 ];
