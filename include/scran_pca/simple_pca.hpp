@@ -343,7 +343,7 @@ void simple_pca_internal(
 
     auto scale = tatami::create_container_of_Index_size<EigenVector_>(mat.nrow());
     std::unique_ptr<irlba::Matrix<EigenVector_, EigenMatrix_> > ptr;
-    if (mat.sparse()) {
+    if (mat.is_sparse()) {
         ptr = prepare_sparse_matrix_for_irlba<EigenMatrix_>(mat, options, output.center, scale, output.total_variance);
     } else {
         ptr = prepare_dense_matrix_for_irlba<EigenMatrix_>(mat, options, output.center, scale, output.total_variance);

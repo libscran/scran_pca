@@ -53,7 +53,7 @@ std::vector<typename EigenMatrix_::Scalar> multiply_by_right_singular_vectors(co
         return rhs_vectors.data() + sanisizer::product_unsafe<std::size_t>(r, num_cells);
     };
 
-    if (mat.sparse()) {
+    if (mat.is_sparse()) {
         if (mat.prefer_rows()) {
             tatami_mult::MultiplySparseRowWithDenseColumnMatrixToColumnOutputOptions options;
             options.num_threads = num_threads;
