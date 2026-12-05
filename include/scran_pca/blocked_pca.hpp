@@ -120,8 +120,8 @@ struct BlockedPcaOptions {
 
 template<class EigenVector_>
 struct BlockingDetails {
-    template<typename Index_>
-    BlockingDetails(std::size_t num_blocks, Index_ num_cells) : 
+    template<typename Block_, typename Index_>
+    BlockingDetails(Block_ num_blocks, Index_ num_cells) : 
         per_element_weight(sanisizer::cast<I<decltype(per_element_weight.size())> >(num_blocks)),
         expanded_weights(tatami::cast_Index_to_container_size<EigenVector_>(num_cells))
     {}
@@ -136,7 +136,7 @@ template<class EigenVector_, typename Index_, typename Block_>
 std::optional<BlockingDetails<EigenVector_> > compute_blocking_details(
     const Index_ ncells,
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const std::vector<Index_>& block_sizes,
     const scran_blocks::WeightPolicy block_weight_policy, 
     const scran_blocks::VariableWeightParameters& variable_block_weight_parameters
@@ -149,7 +149,7 @@ std::optional<BlockingDetails<EigenVector_> > compute_blocking_details(
     auto& total_weight = output.total_block_weight;
     auto& element_weight = output.per_element_weight;
 
-    for (std::size_t b = 0; b < num_blocks; ++b) {
+    for (I<decltype(num_blocks)> b = 0; b < num_blocks; ++b) {
         const auto bsize = block_sizes[b];
 
         // Computing effective block weights that also incorporate division by the
@@ -195,7 +195,7 @@ template<class IrlbaSparseMatrix_, typename Block_, class Index_, class EigenVec
 void compute_blockwise_mean_and_variance_realized_sparse(
     const IrlbaSparseMatrix_& emat, // this should be column-major with genes in the columns.
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const std::vector<Index_>& block_sizes, 
     const std::optional<BlockingDetails<EigenVector_> >& block_details,
     EigenMatrix_& centers,
@@ -229,7 +229,7 @@ void compute_blockwise_mean_and_variance_realized_sparse(
             for (I<decltype(num_nonzero)> i = 0; i < num_nonzero; ++i) {
                 block_centers[block[iptr[i]]] += vptr[i];
             }
-            for (std::size_t b = 0; b < num_blocks; ++b) {
+            for (Block_ b = 0; b < num_blocks; ++b) {
                 const auto bsize = block_sizes[b];
                 if (bsize) {
                     block_centers[b] /= bsize;
@@ -249,7 +249,7 @@ void compute_blockwise_mean_and_variance_realized_sparse(
             }
 
             typename EigenVector_::Scalar rss = 0; 
-            for (std::size_t b = 0; b < num_blocks; ++b) {
+            for (Block_ b = 0; b < num_blocks; ++b) {
                 const auto bsize = block_sizes[b];
                 if (bsize) {
                     const auto val = block_centers[b];
@@ -287,7 +287,7 @@ template<class EigenMatrix_, typename Block_, class Index_, class EigenVector_>
 void compute_blockwise_mean_and_variance_realized_dense(
     const EigenMatrix_& emat, // this should be column-major with genes in the columns.
     const Block_* block, 
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const std::vector<Index_>& block_sizes, 
     const std::optional<BlockingDetails<EigenVector_> >& block_details,
     EigenMatrix_& centers,
@@ -313,7 +313,7 @@ void compute_blockwise_mean_and_variance_realized_dense(
             for (I<decltype(ncells)> i = 0; i < ncells; ++i) {
                 block_centers[block[i]] += values[i];
             }
-            for (std::size_t b = 0; b < num_blocks; ++b) {
+            for (Block_ b = 0; b < num_blocks; ++b) {
                 const auto bsize = block_sizes[b];
                 if (bsize) {
                     block_centers[b] /= bsize;
@@ -329,7 +329,7 @@ void compute_blockwise_mean_and_variance_realized_dense(
             }
 
             typename EigenVector_::Scalar rss = 0; 
-            for (std::size_t b = 0; b < num_blocks; ++b) {
+            for (Block_ b = 0; b < num_blocks; ++b) {
                 if (block_sizes[b]) {
                     if (block_details.has_value()) {
                         rss += block_rss[b] * block_details->per_element_weight[b];
@@ -355,7 +355,7 @@ template<typename Value_, typename Index_, typename Block_, class EigenMatrix_, 
 void compute_blockwise_mean_and_variance_tatami(
     const tatami::Matrix<Value_, Index_>& mat, // this should have genes in the rows!
     const Block_* block, 
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const std::vector<Index_>& block_sizes, 
     const std::optional<BlockingDetails<EigenVector_> >& block_details,
     EigenMatrix_& centers,
@@ -376,7 +376,7 @@ void compute_blockwise_mean_and_variance_tatami(
     buffers.rss.reserve(num_blocks);
     auto tmp_rss = sanisizer::create<std::vector<std::vector<Float> > >(num_blocks);
 
-    for (std::size_t b = 0; b < num_blocks; ++b) {
+    for (Block_ b = 0; b < num_blocks; ++b) {
         buffers.mean.push_back(tmp_mean.data() + sanisizer::product_unsafe<std::size_t>(ngenes, b));
         tatami::resize_container_to_Index_size(tmp_rss[b], ngenes);
         buffers.rss.push_back(tmp_rss[b].data());
@@ -389,7 +389,7 @@ void compute_blockwise_mean_and_variance_tatami(
 
     assert(sanisizer::is_equal(variances.size(), ngenes));
     variances.setZero();
-    for (std::size_t b = 0; b < num_blocks; ++b) {
+    for (Block_ b = 0; b < num_blocks; ++b) {
         if (block_sizes[b]) {
             const auto& currss = tmp_rss[b];
             if (block_details.has_value()) {
@@ -771,7 +771,7 @@ template<typename Value_, typename Index_, typename Block_, typename EigenMatrix
 void blocked_pca_internal(
     const tatami::Matrix<Value_, Index_>& mat,
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const BlockedPcaOptions<EigenVector_>& options,
     BlockedPcaResults<EigenMatrix_, EigenVector_>& output,
     SubsetFunction_ subset_fun
@@ -1060,7 +1060,7 @@ template<typename Value_, typename Index_, typename Block_, typename EigenMatrix
 void blocked_pca(
     const tatami::Matrix<Value_, Index_>& mat,
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const BlockedPcaOptions<EigenVector_>& options,
     BlockedPcaResults<EigenMatrix_, EigenVector_>& output
 ) {
@@ -1071,7 +1071,7 @@ void blocked_pca(
         options,
         output,
         [&](
-            const std::size_t, 
+            const Block_, 
             const std::vector<Index_>&,
             const std::optional<BlockingDetails<EigenVector_> >&,
             const EigenMatrix_&,
@@ -1103,7 +1103,7 @@ template<typename EigenMatrix_ = Eigen::MatrixXd, class EigenVector_ = Eigen::Ve
 BlockedPcaResults<EigenMatrix_, EigenVector_> blocked_pca(
     const tatami::Matrix<Value_, Index_>& mat,
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const BlockedPcaOptions<EigenVector_>& options
 ) {
     BlockedPcaResults<EigenMatrix_, EigenVector_> output;

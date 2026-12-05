@@ -322,7 +322,7 @@ void subset_pca_blocked(
     const tatami::Matrix<Value_, Index_>& mat,
     const SubsetVector_& subset,
     const Block_* block,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const SubsetPcaBlockedOptions<EigenVector_>& options,
     SubsetPcaBlockedResults<EigenMatrix_, EigenVector_>& output
 ) {
@@ -344,7 +344,7 @@ void subset_pca_blocked(
         options,
         output,
         [&](
-            const std::size_t num_blocks,
+            const Block_ num_blocks,
             const std::vector<Index_>& block_sizes,
             const std::optional<BlockingDetails<EigenVector_> >& block_details,
             const EigenMatrix_& rhs_vectors,
@@ -462,7 +462,7 @@ SubsetPcaBlockedResults<EigenMatrix_, EigenVector_>  subset_pca_blocked(
     const tatami::Matrix<Value_, Index_>& mat,
     const SubsetVector_& subset,
     const Block_* block, 
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const SubsetPcaBlockedOptions<EigenVector_>& options
 ) {
     SubsetPcaBlockedResults<EigenMatrix_, EigenVector_> output;
