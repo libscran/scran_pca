@@ -816,7 +816,7 @@ void blocked_pca_internal(
             project_matrix_transposed_tatami(mat, output.components, scaled_rotation, options.num_threads);
         };
 
-    } else if (mat.sparse()) {
+    } else if (mat.is_sparse()) {
         // 'extracted' contains row-major contents... but we implicitly transpose it to CSC with genes in columns.
         auto extracted = tatami::retrieve_compressed_sparse_contents<Value_, Index_>(
             mat,
